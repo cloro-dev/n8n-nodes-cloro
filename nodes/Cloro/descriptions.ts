@@ -358,9 +358,9 @@ const v1Descriptions: INodeProperties[] = [
 
 // Engine resource values double as the /v1/monitor/<engine> path segment,
 // except googleNews, which maps to /v1/monitor/google/news, and bingAimode,
-// which maps to /v1/monitor/bing/aimode. The bing resource (Bing Search) maps
-// to /v1/monitor/bing.
-const promptEngines = ['aimode', 'bingAimode', 'chatgpt', 'gemini'];
+// which maps to /v1/monitor/bing/aimode, and metaAi, which maps to
+// /v1/monitor/meta-ai. The bing resource (Bing Search) maps to /v1/monitor/bing.
+const promptEngines = ['aimode', 'bingAimode', 'chatgpt', 'gemini', 'metaAi'];
 const allEngines = [...promptEngines, 'google'];
 
 const v2Descriptions: INodeProperties[] = [
@@ -406,6 +406,10 @@ const v2Descriptions: INodeProperties[] = [
 			{
 				name: 'Google Search',
 				value: 'google',
+			},
+			{
+				name: 'Meta AI',
+				value: 'metaAi',
 			},
 			{
 				name: 'Task',
@@ -473,6 +477,27 @@ const v2Descriptions: INodeProperties[] = [
 				value: 'monitor',
 				description: 'Extract structured data from a Bing AI Mode response',
 				action: 'Monitor bing AI mode',
+			},
+		],
+		default: 'monitor',
+	},
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: {
+			show: {
+				'@version': [2],
+				resource: ['metaAi'],
+			},
+		},
+		options: [
+			{
+				name: 'Monitor',
+				value: 'monitor',
+				description: 'Extract structured data from a Meta AI response',
+				action: 'Monitor meta AI',
 			},
 		],
 		default: 'monitor',

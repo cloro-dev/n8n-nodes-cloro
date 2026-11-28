@@ -211,6 +211,7 @@ export class Cloro implements INodeType {
 						// Only AI-based providers support markdown
 						const markdownProviders = [
 							'bingAimode',
+							'metaAi',
 							'chatgpt',
 							'gemini',
 							'aimode',
@@ -256,7 +257,9 @@ export class Cloro implements INodeType {
 							? '/v1/monitor/google/news'
 							: provider === 'bingAimode'
 								? '/v1/monitor/bing/aimode'
-								: `/v1/monitor/${provider}`;
+								: provider === 'metaAi'
+									? '/v1/monitor/meta-ai'
+									: `/v1/monitor/${provider}`;
 
 					response = await cloroApiRequest.call(this, 'POST', endpoint, body);
 				} else if (operation === 'getCountries') {

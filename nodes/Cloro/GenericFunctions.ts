@@ -77,6 +77,7 @@ export async function getModels(
 		{ name: 'Google AI Mode', value: 'aimode' },
 		{ name: 'Google Gemini', value: 'gemini' },
 		{ name: 'Google Search', value: 'google' },
+		{ name: 'Meta AI', value: 'meta_ai' },
 	];
 
 	for (const provider of providers) {

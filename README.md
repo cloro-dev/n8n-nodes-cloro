@@ -2,7 +2,7 @@
 
 This is an n8n community node for [cloro API](https://cloro.dev/docs). It lets you extract structured data from AI responses and search results in your n8n workflows.
 
-cloro is the API for AI answers. cloro is an API that returns the answers of AI answer engines and search engines as structured data: the answer text, its sources and its citations. This node supports ChatGPT, Google Search, Google News, Google AI Mode, Gemini, Bing Search and Bing AI Mode (Copilot Search in Bing). Google AI Overview is an option of Google Search.
+cloro is the API for AI answers. cloro is an API that returns the answers of AI answer engines and search engines as structured data: the answer text, its sources and its citations. This node supports ChatGPT, Google Search, Google News, Google AI Mode, Gemini, Bing Search, Bing AI Mode (Copilot Search in Bing) and Meta AI. Google AI Overview is an option of Google Search.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
@@ -41,6 +41,7 @@ Each engine resource supports a **Monitor** operation that extracts structured d
 - **Google Gemini** - Google's Gemini AI model
 - **Google News** - Google News search results
 - **Google Search** - Traditional Google Search with AI Overview support
+- **Meta AI** - The Meta AI answer, with sources and citation pills (`POST /v1/monitor/meta-ai`)
 
 **Engine-Specific Options:**
 - **Google Search**: Query, country, location or UULE (sub-country targeting), device type (desktop/mobile), number of pages, include HTML, include AI Overview, include markdown
@@ -48,6 +49,7 @@ Each engine resource supports a **Monitor** operation that extracts structured d
 - **Other AI Engines**: Prompt, country, include HTML, include markdown
 - **ChatGPT (additional)**: Include raw response, include search queries (query fan-out)
 - **Bing AI Mode**: The prompt can have a maximum of 3,500 characters after URL encoding (fewer for non-Latin scripts)
+- **Meta AI**: The prompt can have a maximum of 10,000 characters. Meta AI is not available in CN and RU. Meta AI gives no answer to some product prompts (for example "best X"). Those requests fail, and a retry does not help
 - **Bing Search**: Query, country (required), number of pages (1-10), first result, include HTML, include AI Overview, include markdown. The query can have a maximum of 3,500 characters after URL encoding (fewer for non-Latin scripts). The country sets the Bing market. Bing Search is not available in CN, KR and RU. Include markdown adds the AI Overview markdown when include AI Overview is on
 
 ### Country: Get Many
@@ -132,6 +134,10 @@ This returns a list of countries supported by the specified engine.
 * [cloro Website](https://cloro.dev)
 
 ## Version History
+
+### 0.8.0
+- Added the Meta AI resource. Its Monitor operation sends a prompt to `POST /v1/monitor/meta-ai` and returns the answer text, the sources and the citation pills. Options: prompt, country, include HTML, include markdown.
+- Added Meta AI (`meta_ai`) to the model filter of Country: Get Many.
 
 ### 0.6.0
 - Added the Bing Search resource. Its Monitor operation sends a query to `POST /v1/monitor/bing` and returns the organic results and, as an option, the AI Overview. Options: query, country, include HTML, include AI Overview, include markdown.

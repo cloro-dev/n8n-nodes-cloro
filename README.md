@@ -1,6 +1,6 @@
 # n8n-nodes-cloro
 
-This is an n8n community node for [cloro API](https://cloro.dev/docs). It lets you extract structured data from AI responses and search results in your n8n workflows.
+This is an n8n community node for [cloro API](https://cloro.com/docs). It lets you extract structured data from AI responses and search results in your n8n workflows.
 
 cloro is the API for AI answers. cloro is an API that returns the answers of AI answer engines and search engines as structured data: the answer text, its sources and its citations. This node supports ChatGPT, Google Search, Google News, Google AI Mode, Gemini, Bing Search, Bing AI Mode (Copilot Search in Bing) and Meta AI. Google AI Overview is an option of Google Search.
 
@@ -28,7 +28,7 @@ Or use the community nodes installation feature in the n8n UI by searching for `
 
 ## Operations
 
-Since version 0.2.0 each AI engine is its own resource, mapping 1:1 to the matching [cloro monitor endpoint](https://cloro.dev/docs/guides/making-requests/sync) (`POST /v1/monitor/<engine>`). Workflows built with earlier versions keep the original provider dropdown and continue to work unchanged.
+Since version 0.2.0 each AI engine is its own resource, mapping 1:1 to the matching [cloro monitor endpoint](https://cloro.com/docs/guides/making-requests/sync) (`POST /v1/monitor/<engine>`). Workflows built with earlier versions keep the original provider dropdown and continue to work unchanged.
 
 ### Engine resources (Monitor)
 
@@ -63,8 +63,8 @@ Check the status of a task using its task ID.
 To use this node, you need a cloro API key.
 
 ### Prerequisites
-1. Sign up at [cloro.dev](https://cloro.dev) to get your API key
-2. Visit the [cloro documentation](https://cloro.dev/docs) for API details
+1. Sign up at [cloro.com](https://cloro.com) to get your API key
+2. Visit the [cloro documentation](https://cloro.com/docs) for API details
 
 ### Authentication
 The node uses API Key authentication via Bearer token:
@@ -130,8 +130,8 @@ This returns a list of countries supported by the specified engine.
 ## Resources
 
 * [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-* [cloro API Documentation](https://cloro.dev/docs)
-* [cloro Website](https://cloro.dev)
+* [cloro API Documentation](https://cloro.com/docs)
+* [cloro Website](https://cloro.com)
 
 ## Version History
 

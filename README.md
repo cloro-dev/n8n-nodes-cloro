@@ -34,14 +34,14 @@ Since version 0.2.0 each AI engine is its own resource, mapping 1:1 to the match
 
 Each engine resource supports a **Monitor** operation that extracts structured data from that engine:
 
-- **Bing AI Mode** - The Bing AI Mode answer, with sources and citation pills (`POST /v1/monitor/bing/aimode`)
-- **Bing Search** - Bing organic results and ads, with the AI Overview (Bing's AI summary at the top of the results page) as an option (`POST /v1/monitor/bing`)
-- **ChatGPT** - OpenAI's ChatGPT with optional raw response and search queries
-- **Google AI Mode** - Google's AI-powered search mode
-- **Google Gemini** - Google's Gemini AI model
-- **Google News** - Google News search results
-- **Google Search** - Traditional Google Search with AI Overview support
-- **Meta AI** - The Meta AI answer, with sources and citation pills (`POST /v1/monitor/meta-ai`)
+- **Bing AI Mode**: The Bing AI Mode answer, with sources and citation pills (`POST /v1/monitor/bing/aimode`)
+- **Bing Search**: Bing organic results and ads, with the AI Overview (Bing's AI summary at the top of the results page) as an option (`POST /v1/monitor/bing`)
+- **ChatGPT**: OpenAI's ChatGPT with optional raw response and search queries
+- **Google AI Mode**: Google's AI-powered search mode
+- **Google Gemini**: Google's Gemini AI model
+- **Google News**: Google News search results
+- **Google Search**: Traditional Google Search with AI Overview support
+- **Meta AI**: The Meta AI answer, with sources and citation pills (`POST /v1/monitor/meta-ai`)
 
 **Engine-Specific Options:**
 - **Google Search**: Query, country, location or UULE (sub-country targeting), device type (desktop/mobile), number of pages, include HTML, include AI Overview, include markdown
@@ -104,7 +104,7 @@ Include AI Overview: true
 Include Markdown: true
 ```
 
-### Example: Extracting Data from ChatGPT
+### Example: Extracting data from ChatGPT
 
 ```
 Node: cloro

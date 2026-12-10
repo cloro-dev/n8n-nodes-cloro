@@ -135,6 +135,9 @@ This returns a list of countries supported by the specified engine.
 
 ## Version History
 
+### 0.8.1
+- Links to the website, docs and dashboard now use cloro.com. The API base URL stays api.cloro.dev.
+
 ### 0.8.0
 - Added the Meta AI resource. Its Monitor operation sends a prompt to `POST /v1/monitor/meta-ai` and returns the answer text, the sources and the citation pills. Options: prompt, country, include HTML, include markdown.
 - Added Meta AI (`meta_ai`) to the model filter of Country: Get Many.

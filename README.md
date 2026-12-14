@@ -135,6 +135,9 @@ This returns a list of countries supported by the specified engine.
 
 ## Version History
 
+### 0.8.2
+- The codex file now gives the node version 2.0, the latest version of the node.
+
 ### 0.8.1
 - Links to the website, docs and dashboard now use cloro.com. The API base URL stays api.cloro.dev.
 

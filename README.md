@@ -44,8 +44,8 @@ Each engine resource supports a **Monitor** operation that extracts structured d
 - **Meta AI**: The Meta AI answer, with sources and citation pills (`POST /v1/monitor/meta-ai`)
 
 **Engine-Specific Options:**
-- **Google Search**: Query, country, location or UULE (sub-country targeting), device type (desktop/mobile), number of pages, include HTML, include AI Overview, include markdown
-- **Google News**: Query, country (required), device type (desktop/mobile), number of pages (1-10), include HTML
+- **Google Search**: Query, country, location or UULE (sub-country targeting), device type (desktop, mobile, iOS or Android), number of pages (1-3, or up to 10 with infinite scroll on a phone), infinite scroll, include HTML, include AI Overview, include markdown. Google asks for sign-in on result pages 4 and later. To get results past page 3, set a phone device and turn on infinite scroll: the node then gets all pages as one page, where every result has page 1 and the position counts on from 1
+- **Google News**: Query, country (required), device type (desktop, mobile, iOS or Android), number of pages (1-10), include HTML
 - **Other AI Engines**: Prompt, country, include HTML, include markdown
 - **ChatGPT (additional)**: Include raw response, include search queries (query fan-out)
 - **Bing AI Mode**: The prompt can have a maximum of 3,500 characters after URL encoding (fewer for non-Latin scripts)
@@ -134,6 +134,9 @@ This returns a list of countries supported by the specified engine.
 * [cloro Website](https://cloro.com)
 
 ## Version History
+
+### 0.9.0
+- Google Search has the Infinite Scroll option and the iOS and Android devices. Google News (node version 2) also has the iOS and Android devices. Google asks for sign-in on result pages 4 and later, so Number of Pages is 1 to 3 without Infinite Scroll. With a phone device and Infinite Scroll, Number of Pages can be up to 10.
 
 ### 0.8.2
 - The codex file now gives the node version 2.0, the latest version of the node.

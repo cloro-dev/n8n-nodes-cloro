@@ -179,11 +179,19 @@ const v1Descriptions: INodeProperties[] = [
 		name: 'device',
 		type: 'options',
 		default: 'desktop',
-		description: 'Device type for search results',
+		description: 'Device type for search results. Mobile is the same as Android.',
 		options: [
+			{
+				name: 'Android',
+				value: 'android',
+			},
 			{
 				name: 'Desktop',
 				value: 'desktop',
+			},
+			{
+				name: 'iOS',
+				value: 'ios',
 			},
 			{
 				name: 'Mobile',
@@ -204,7 +212,7 @@ const v1Descriptions: INodeProperties[] = [
 		name: 'pages',
 		type: 'number',
 		default: 1,
-		description: 'Number of result pages to fetch (1-10)',
+		description: 'Number of result pages to fetch: 1-3, or up to 10 with Infinite Scroll on a phone. Google asks for sign-in on page 4 and later, so without Infinite Scroll a request for more than 3 pages returns a 400 error.',
 		typeOptions: {
 			minValue: 1,
 			maxValue: 10,
@@ -215,6 +223,23 @@ const v1Descriptions: INodeProperties[] = [
 				resource: ['dataExtraction'],
 				operation: ['monitor'],
 				provider: ['google'],
+			},
+		},
+	},
+	{
+		displayName: 'Infinite Scroll',
+		name: 'infiniteScroll',
+		type: 'boolean',
+		default: false,
+		description:
+			'Whether to load pages 2 to Number of Pages below page 1, as Google\'s phone page does when you press "More search results", and return them as one page. This is the only way to get results past page 3. Every result has page 1 and the position counts on from 1. It costs the same as the same number of pages.',
+		displayOptions: {
+			show: {
+				'@version': [1],
+				resource: ['dataExtraction'],
+				operation: ['monitor'],
+				provider: ['google'],
+				device: ['mobile', 'ios', 'android'],
 			},
 		},
 	},
@@ -733,11 +758,19 @@ const v2Descriptions: INodeProperties[] = [
 		name: 'device',
 		type: 'options',
 		default: 'desktop',
-		description: 'Device type for search results',
+		description: 'Device type for search results. Mobile is the same as Android.',
 		options: [
+			{
+				name: 'Android',
+				value: 'android',
+			},
 			{
 				name: 'Desktop',
 				value: 'desktop',
+			},
+			{
+				name: 'iOS',
+				value: 'ios',
 			},
 			{
 				name: 'Mobile',
@@ -757,6 +790,40 @@ const v2Descriptions: INodeProperties[] = [
 		name: 'pages',
 		type: 'number',
 		default: 1,
+		description: 'Number of result pages to fetch: 1-3, or up to 10 with Infinite Scroll on a phone. Google asks for sign-in on page 4 and later, so without Infinite Scroll a request for more than 3 pages returns a 400 error.',
+		typeOptions: {
+			minValue: 1,
+			maxValue: 10,
+		},
+		displayOptions: {
+			show: {
+				'@version': [2],
+				resource: ['google'],
+				operation: ['monitor'],
+			},
+		},
+	},
+	{
+		displayName: 'Infinite Scroll',
+		name: 'infiniteScroll',
+		type: 'boolean',
+		default: false,
+		description:
+			'Whether to load pages 2 to Number of Pages below page 1, as Google\'s phone page does when you press "More search results", and return them as one page. This is the only way to get results past page 3. Every result has page 1 and the position counts on from 1. It costs the same as the same number of pages.',
+		displayOptions: {
+			show: {
+				'@version': [2],
+				resource: ['google'],
+				operation: ['monitor'],
+				device: ['mobile', 'ios', 'android'],
+			},
+		},
+	},
+	{
+		displayName: 'Number of Pages',
+		name: 'pages',
+		type: 'number',
+		default: 1,
 		description: 'Number of result pages to fetch (1-10)',
 		typeOptions: {
 			minValue: 1,
@@ -765,7 +832,7 @@ const v2Descriptions: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				'@version': [2],
-				resource: ['bing', 'google'],
+				resource: ['bing'],
 				operation: ['monitor'],
 			},
 		},

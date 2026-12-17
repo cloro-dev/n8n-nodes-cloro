@@ -112,6 +112,17 @@ export class Cloro implements INodeType {
 							body.pages = pages;
 						}
 
+						// The field shows only for a phone device. The API returns
+						// a 400 error for infiniteScroll on desktop.
+						const infiniteScroll = this.getNodeParameter(
+							'infiniteScroll',
+							i,
+							false,
+						) as boolean;
+						if (infiniteScroll) {
+							body.infiniteScroll = true;
+						}
+
 						// Google Search supports include.html
 						const includeHtml = this.getNodeParameter('includeHtml', i) as boolean;
 						if (includeHtml) {
